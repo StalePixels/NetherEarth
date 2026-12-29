@@ -1,0 +1,18 @@
+# A game is saved, goes on, is left, and comes back from the card as it was.
+wait 5
+lua game()
+lua robot(0, 30, 12, 0x32, 1) put("g+47+14", 90)
+wait 2
+hold 5 14
+not save_bad 1
+lua SAVED = "" for k = 0, 1167 do SAVED = SAVED .. string.char(mem:read_u8(at.g + k)) end WORLD = page(30, 0, 8192)
+snap
+wait 6
+hold i 14
+until demo 1
+wait 1
+hold 5 6
+until demo 0
+lua local n, w = 0, page(30, 0, 8192) for k = 0, 1167 do if mem:read_u8(at.g + k) ~= SAVED:byte(k + 1) then n = n + 1 end end local d = 0 for k = 1, 8192 do if w:byte(k) ~= WORLD:byte(k) then d = d + 1 end end say(string.format("the saved game: %d bytes of the state differ (at most 60: some passes went by), %d cells", n, d), n < 60 and d < 20)
+wait 1
+snap

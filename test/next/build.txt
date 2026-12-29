@@ -1,0 +1,42 @@
+# A robot is built and starts. The ship lands on it, and the player gives orders.
+wait 5
+lua game()
+lua ship(22, 5, 15)
+until ship_held 0
+wait 1
+hold fire 6
+frames 20
+hold q 5
+frames 6
+hold q 5
+frames 6
+hold q 5
+frames 6
+hold fire 6
+frames 10
+hold o 5
+frames 6
+hold fire 6
+wait 1
+snap
+lua ship(30, 12, 30) frames(420) ship(mem:read_u16(at.g + 49), get("g+51"), 30)
+not ship_held 0
+snap
+hold a 5
+frames 8
+hold fire 6
+wait 0.5
+snap
+hold a 5
+frames 8
+hold fire 6
+wait 0.5
+hold q 5
+frames 5
+hold q 5
+frames 5
+snap
+hold fire 6
+wait 0.5
+snap
+show ship_held

@@ -1,0 +1,31 @@
+# The menus of a robot: an advance of 10 miles, a search, driving, and a shot.
+wait 5
+lua game()
+lua robot(0, 24, 12, 0x32, 0) frames(260) ship(mem:read_u16(at.g + 49), get("g+51"), 30)
+not ship_held 0
+wait 0.5
+lua tap("q", "q", "fire") frames(20)
+lua tap("a", "fire") frames(20)
+lua tap("q", "q")
+snap
+lua tap("fire") frames(20)
+is g+58 1
+is g+61 20
+snap
+lua tap("fire") frames(20) tap("a", "a", "a", "fire") frames(20)
+snap
+lua tap("fire") frames(20)
+is g+58 3
+lua tap("q", "fire") frames(10)
+is g+57 2
+lua X = mem:read_u16(at.g + 49) hold("p", 150) say("it was driven from " .. X .. " to " .. mem:read_u16(at.g + 49), mem:read_u16(at.g + 49) > X)
+lua say("the ship is on it", word("g+8") == mem:read_u16(at.g + 49))
+snap
+lua tap("fire") frames(20)
+is g+57 1
+lua tap("a", "a", "fire") frames(20) tap("q", "q", "q", "fire")
+lua say("a shot is on its way: " .. word("g+815"), word("g+815") > 0)
+snap
+lua frames(20) tap("a", "a", "a", "fire") frames(20) tap("a", "fire") frames(20)
+snap
+is ship_held 0

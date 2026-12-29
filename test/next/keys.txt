@@ -1,0 +1,15 @@
+# Other keys: the eight are asked for, and the ship goes by them. Then a lost game.
+wait 5
+hold 4 6
+frames 40
+lua for _, k in ipairs({ "7", "6", "8", "9", "enter", "2", "i", "fire" }) do hold(k, 6) frames(12) end
+snap
+frames 80
+lua game()
+lua local x = word("g+8") hold("9", 60) say("9 is right now: " .. x .. " to " .. word("g+8"), word("g+8") > x)
+lua local x = word("g+8") hold("p", 40) say("P is nothing now", word("g+8") == x)
+lua local z = get("g+10") hold("enter", 60) say("ENTER is fire now", get("g+10") > z)
+lua put("g+31", 0)
+wait 1
+is clock_result 2
+snap

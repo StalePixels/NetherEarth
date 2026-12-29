@@ -1,0 +1,7 @@
+# The ship flies along the world: every frame must have its picture.
+wait 5
+lua game()
+lua ship(40, 9, 48) put("g+5", 24) put("all_changed", 1) frames(60) DONE = timing() L0 = word("late")
+lua for k = 1, 5 do hold("p+fire", 60) end
+lua DONE() say(string.format("%d of 315 frames late, the ship is at %d", word("late") - L0, word("g+8")), word("late") - L0 < 8 and word("g+8") > 65)
+snap

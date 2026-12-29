@@ -1,0 +1,6 @@
+# At 60 Hz a pass takes the same time: 5 passes in a second.
+lua local io = m0.devices[":maincpu"].spaces["io"] SIXTY = function() io:write_u8(0x243B, 5) io:write_u8(0x253B, io:read_u8(0x253B) | 4) end SIXTY()
+wait 6
+is pass_frames 12
+lua game()
+lua local t, p = now(), get("g+13") + 60 * get("g+14") frames(480) local s, q = now() - t, get("g+13") + 60 * get("g+14") say(string.format("%.2f passes in a second, %.1f frames", (q - p) / 5 / s, 480 / s), math.abs((q - p) / 5 / s - 5) < .25)

@@ -1,0 +1,10 @@
+# Where the time goes in a fight of 14 robots.
+wait 5
+lua game()
+lua ship(60, 8, 30)
+lua put("g+5", 46)
+lua put("all_changed", 1)
+lua for k = 0, 6 do robot(k, 50 + 2 * k, 13 - (k % 3) * 2, ({ 0x0A, 0x32, 0x9C, 0x21, 0xB4 })[k % 5 + 1], 3) end
+lua for k = 0, 6 do robot(24 + k, 56 + 2 * k, 7 - (k % 2) * 2, ({ 0x8A, 0x2A, 0x5C, 0x39, 0x14 })[k % 5 + 1], 3) end
+wait 1
+lua profile(2.5)

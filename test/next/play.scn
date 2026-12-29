@@ -1,0 +1,9 @@
+# The program from NextZXOS, with test/next/drive.lua as PINESY_HARNESS_PROBE.
+put $NETHER_GAME/build/$NETHER_BUILD/NetherEarth.nex /nether/NetherEarth.nex
+put $NETHER_GAME/original/NETHEREA.TAP /nether/NETHEREA.TAP
+autostart .cd "/nether"
+autostart .nexload NetherEarth.nex
+no-network
+mame -nothrottle
+seconds 900
+timeout 400

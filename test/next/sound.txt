@@ -1,0 +1,10 @@
+# The music: what goes to the AY, frame by frame, for test/sound.py. Then two tones and a shot.
+wait 3
+lua FRAME = 0 EACH = function() FRAME = FRAME + 1 end AY = {} REG = 0 local io = m0.devices[":maincpu"].spaces["io"] T1 = io:install_write_tap(0xFFFD, 0xFFFD, "r", function(_, v) REG = v end) T2 = io:install_write_tap(0xBFFD, 0xBFFD, "v", function(_, v) if REG < 14 then AY[#AY + 1] = string.format("%d %d %d", FRAME, REG, v) end end)
+wait 24
+lua T1:remove() T2:remove() local f = io.open(os.getenv("NETHER_GAME") .. "/build/runs/ay.txt", "w") f:write(table.concat(AY, "\n")) f:close()
+lua game()
+lua function listen(name, n) local f = io.open(os.getenv("NETHER_GAME") .. "/build/runs/" .. name .. ".bin", "wb") for _ = 1, n do frames(1) local s = page(38, 0, 1280) for l = 0, 311 do f:write(s:sub(l * 4 + 4, l * 4 + 4)) end end f:close() end
+lua robot(0, 24, 12, 0x32, 0) frames(260) ship(mem:read_u16(at.g + 49), get("g+51"), 30)
+not ship_held 0
+lua listen("tone", 16)

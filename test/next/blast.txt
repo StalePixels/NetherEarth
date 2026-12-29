@@ -1,0 +1,15 @@
+# A nuclear bomb of the player at an enemy factory.
+wait 5
+lua game()
+lua ship(66, 8, 20)
+lua put("g+5", 40)
+lua put("all_changed", 1)
+# the factory at 62, 10 is the enemy's
+lua mem:write_u8(at.g + 1028 + 5 * 6 + 3, 0x21)
+lua robot(0, 62, 13, 0x42, 4) put("g+47+14", 2)
+lua robot(1, 50, 6, 0x32, 0)
+lua for k = 1, 26 do frames(20) print("harness: bomb", now(), "at", mem:read_u16(at.g + 47), "x", mem:read_u16(at.g + 49), "y", get("g+51"), "order", get("g+58"), "target", get("g+61"), "steps", get("g+53"), "kind", mem:read_u8(at.g + 1028 + 33)) end
+snap
+wait 3
+snap
+lua for n = 4, 6 do print("harness: building", n, "", mem:read_u8(at.g + 1028 + 5 * n + 3)) end

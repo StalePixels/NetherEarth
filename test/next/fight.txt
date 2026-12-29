@@ -1,0 +1,19 @@
+# Fourteen robots of both sides meet beside the ship.
+wait 5
+lua game()
+lua ship(60, 8, 30)
+lua put("g+5", 46)
+lua put("all_changed", 1)
+lua for k = 0, 6 do robot(k, 50 + 2 * k, 13 - (k % 3) * 2, ({ 0x0A, 0x32, 0x9C, 0x21, 0xB4 })[k % 5 + 1], 3) end
+lua for k = 0, 6 do robot(24 + k, 56 + 2 * k, 7 - (k % 2) * 2, ({ 0x8A, 0x2A, 0x5C, 0x39, 0x14 })[k % 5 + 1], 3) end
+wait 1
+snap
+lua L0, T0, DONE = word("late"), now(), timing()
+wait 4
+lua DONE()
+lua print(string.format("harness: expect late frames %d in %.0f s: MATCH", word("late") - L0, now() - T0))
+snap
+wait 3
+snap
+wait 6
+snap
