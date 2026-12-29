@@ -2,9 +2,19 @@
 
 A mod for the ZX Spectrum Next of the Spectrum game Nether Earth, by Argus Press Software, with 256-colour pictures, hardware sprites and a world that scrolls smoothly. The rules, the numbers and the enemy are those of the original. The start-up is that of [SPO/OGE](https://github.com/StalePixels/SPOOGE).
 
-<img src="docs/screenshots/title.png" width="320" height="256" alt="The title, over the world"> <img src="docs/screenshots/fight.png" width="320" height="256" alt="Robots of both sides fight around a factory"> <img src="docs/screenshots/warbase.png" width="320" height="256" alt="The ship beside its warbase, with four robots">
-
 Two sides fight over a strip of land with 24 factories and 4 warbases. You fly a small ship, build robots from parts, and give them orders. The Insignians do the same, from three warbases to your one. Take or destroy all of theirs before they do that to yours.
+
+<img src="docs/screenshots/fight.png" width="320" height="256" alt="Robots of both sides fight around a factory"> <img src="docs/screenshots/title.png" width="320" height="256" alt="The title, over the world"> <img src="docs/screenshots/warbase.png" width="320" height="256" alt="The ship beside its warbase, with four robots">
+
+## Get the game
+
+The game is on SPUN, the Next's package manager: [Nether Earth Enhancer](https://spun.nextbestnetwork.com/catalogue/1au2bk). On a Next with SPUN:
+
+```
+.spun get 1au2bk
+```
+
+Or download the [zip](https://spun.nextbestnetwork.com/catalogue/1au2bk/download) and copy its files to a folder on the SD card. The game's page is [www.stalepixels.com/dev/spooge/nether_earth](https://www.stalepixels.com/dev/spooge/nether_earth/).
 
 ## Start it
 
